@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PolicySavings — Speak With a Licensed Medicare Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #14193D;
+    --ink-soft:   #4D547A;
+    --paper:      #F8F6FB;
+    --cream:      #EEEAF6;
+    --rule:       #DCD7EA;
+    --brand:      #2A3680;        /* deep indigo / trust navy */
+    --brand-deep: #1E2A5E;
+    --brand-soft: #E6E9F4;
+    --accent:     #F5A623;        /* warm amber */
+    --accent-deep:#D78D11;
+    --accent-soft:#FEF2DC;
+    --teal:       #1FA89B;
+    --tomato:     #C73A4A;
+    --shadow-sm:  0 1px 2px rgba(20,25,61,.06), 0 2px 6px rgba(20,25,61,.04);
+    --shadow-md:  0 6px 18px rgba(20,25,61,.09), 0 12px 32px rgba(20,25,61,.07);
+    --shadow-lg:  0 10px 30px rgba(20,25,61,.12), 0 24px 56px rgba(20,25,61,.10);
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+  img { max-width: 100%; display: block; }
+
+  /* ---------- Top utility bar ---------- */
+  .util-bar {
+    background: var(--brand-deep);
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .util-bar strong { color: var(--accent); font-weight: 700; }
+
+  /* ---------- Header ---------- */
+  .site-header { background: #fff; border-bottom: 1px solid var(--rule); box-shadow: var(--shadow-sm); }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .logo-mark {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-mark::after {
+    content: "";
+    position: absolute; top: -50%; right: -30%;
+    width: 60%; height: 200%;
+    background: var(--accent);
+    opacity: .25;
+    transform: rotate(20deg);
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text .name { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 22px; letter-spacing: -.01em; }
+  .logo-text .sub { font-size: 10.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .12em; margin-top: 2px; font-weight: 600; }
+
+  .phone-block { display: flex; align-items: center; gap: 14px; }
+  .phone-text { text-align: right; line-height: 1.2; }
+  .phone-text .small { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  .phone-text .num {
+    display: block; font-family: 'DM Serif Display', serif; font-size: 24px;
+    color: var(--brand-deep); text-decoration: none; margin-top: 2px; letter-spacing: -.01em;
+  }
+  .phone-text .hrs, .phone-text .tty { font-size: 11.5px; color: var(--ink-soft); }
+  .phone-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--accent); display: grid; place-items: center; color: var(--brand-deep); text-decoration: none;
+    box-shadow: 0 0 0 0 rgba(245,166,35,.5); animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(245,166,35,.45); }
+    70%  { box-shadow: 0 0 0 16px rgba(245,166,35,0); }
+    100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    max-width: 1200px; margin: 0 auto;
+    padding: 48px 24px 24px;
+    display: grid; grid-template-columns: 1fr 1.05fr;
+    gap: 56px; align-items: start; position: relative;
+  }
+  .hero::before {
+    content: ""; position: absolute; top: -10px; left: -40px;
+    width: 380px; height: 380px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(245,166,35,.08) 0%, transparent 60%),
+      radial-gradient(circle at 70% 70%, rgba(42,54,128,.06) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+  .hero-copy { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); border: 1px solid #F2D89A;
+    color: var(--brand-deep); padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; margin-bottom: 20px;
+  }
+  .eyebrow svg { color: var(--accent-deep); }
+
+  h1.headline {
+    font-family: 'DM Serif Display', serif; font-weight: 400;
+    font-size: clamp(34px, 5vw, 54px); line-height: 1.05;
+    letter-spacing: -.015em; margin: 0 0 18px; color: var(--ink);
+  }
+  h1.headline em { color: var(--brand); font-style: italic; position: relative; }
+  h1.headline em::after {
+    content: ""; position: absolute;
+    left: 0; right: 0; bottom: 2px; height: 8px;
+    background: var(--accent); opacity: .3; z-index: -1; border-radius: 4px;
+  }
+  .subhead { font-size: 18px; color: var(--ink-soft); max-width: 52ch; margin: 0 0 24px; }
+  .subhead strong { color: var(--ink); font-weight: 600; }
+
+  /* benefit list */
+  .benefits {
+    list-style: none; padding: 0; margin: 0 0 28px;
+    display: grid; gap: 12px;
+  }
+  .benefits li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 15px; color: var(--ink);
+  }
+  .benefits .check {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    display: grid; place-items: center;
+    margin-top: 1px;
+  }
+  .benefits strong { color: var(--ink); font-weight: 600; }
+
+  .micro-disclaimer {
+    font-size: 12.5px; color: var(--ink-soft);
+    background: rgba(255,255,255,.6); border-left: 3px solid var(--accent);
+    padding: 12px 14px; border-radius: 4px; margin-bottom: 24px; line-height: 1.5;
+  }
+
+  /* ---------- Quiz card ---------- */
+  .quiz {
+    position: relative; z-index: 1; background: #fff;
+    border-radius: 24px; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--rule); overflow: hidden;
+    min-height: 540px; display: flex; flex-direction: column;
+  }
+  .quiz-top {
+    padding: 22px 26px 18px;
+    background: linear-gradient(180deg, #fff 0%, var(--cream) 130%);
+    border-bottom: 1px solid var(--rule);
+  }
+  .quiz-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .quiz-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--ink); }
+  .step-label { font-size: 12.5px; font-weight: 700; color: var(--brand-deep); text-transform: uppercase; letter-spacing: .06em; }
+  .progress-bar {
+    width: 100%; height: 8px; background: var(--cream);
+    border-radius: 999px; overflow: hidden; position: relative;
+  }
+  .progress-fill {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%);
+    border-radius: 999px; width: 0;
+    transition: width .55s cubic-bezier(.4,.2,.1,1);
+  }
+
+  .quiz-body {
+    flex: 1; padding: 30px 26px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    min-height: 380px;
+  }
+  .q-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 2.8vw, 30px); line-height: 1.15;
+    color: var(--ink); margin: 0 0 8px;
+    font-weight: 400; letter-spacing: -.015em;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .q-text .help-i {
+    display: inline-grid; place-items: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink-soft);
+    color: var(--ink-soft);
+    font-size: 12px; font-weight: 700;
+    cursor: help;
+    flex-shrink: 0;
+    margin-top: 8px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+  }
+  .q-help { font-size: 14px; color: var(--ink-soft); margin: 0 0 22px; }
+
+  .radio-options {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .radio-opt {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: #fff; border: 2px solid var(--rule); border-radius: 14px;
+    padding: 16px 18px; font-size: 16px; font-weight: 500; color: var(--ink);
+    transition: all .15s ease; text-align: left; width: 100%;
+    cursor: pointer;
+  }
+  .radio-opt:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .radio-opt.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .radio-opt .ring {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--ink-soft);
+    background: #fff;
+    display: grid; place-items: center;
+    transition: all .15s ease;
+    margin-top: 1px;
+  }
+  .radio-opt .ring::after {
+    content: ""; width: 0; height: 0; border-radius: 50%;
+    background: var(--accent-deep);
+    transition: all .15s ease;
+  }
+  .radio-opt.selected .ring {
+    border-color: var(--accent-deep);
+  }
+  .radio-opt.selected .ring::after { width: 10px; height: 10px; }
+  .radio-opt .label { flex: 1; }
+  .radio-opt .label strong { display: block; font-weight: 600; font-size: 16px; }
+  .radio-opt .label .desc { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 3px; font-weight: 400; }
+
+  .quiz-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 4px;
+    margin-top: auto;
+  }
+  .btn-back {
+    background: transparent; border: none;
+    color: var(--ink-soft); font-size: 14px; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px;
+    padding: 8px 4px;
+  }
+  .btn-back:hover { color: var(--brand-deep); }
+  .btn-back:disabled { opacity: 0; pointer-events: none; }
+  .btn-continue {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: var(--shadow-sm);
+    transition: all .15s ease;
+  }
+  .btn-continue:hover:not(:disabled) {
+    background: var(--brand-deep);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-continue:disabled {
+    background: var(--rule);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .btn-continue svg { transition: transform .15s ease; }
+  .btn-continue:hover:not(:disabled) svg { transform: translateX(3px); }
+
+  /* Result frames — matted white call card */
+  .call-card-frame {
+    position: relative;
+    padding: 28px 0 0;
+    margin-top: 14px;
+  }
+  .call-card-frame::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -6px; right: -6px;
+    height: 64px;
+    background: #4D7DDB;
+    border-radius: 6px;
+    z-index: 0;
+  }
+  .call-card {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(20,25,61,.10), 0 2px 6px rgba(20,25,61,.06);
+    padding: 26px 28px 30px;
+    z-index: 1;
+    text-align: center;
+  }
+  .call-card-top {
+    display: flex; align-items: center; gap: 22px;
+    text-align: left;
+    margin-bottom: 8px;
+  }
+  .call-card-icon {
+    flex-shrink: 0;
+    width: 110px; height: 84px;
+  }
+  .call-card-icon svg { width: 100%; height: 100%; display: block; }
+  .call-card-info { flex: 1; }
+  .call-card-info .title {
+    font-size: 14.5px; font-weight: 800;
+    color: var(--brand-deep);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .call-card-info .hours {
+    font-size: 14px; font-weight: 700;
+    color: var(--brand-deep);
+    margin-bottom: 12px;
+  }
+  .call-card-info .perks {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .call-card-info .perks li {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-deep);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .call-card-info .perks .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #29C167;
+    flex-shrink: 0;
+  }
+  .call-card-headline {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--brand-deep);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin: 18px 0 14px;
+    line-height: 1.3;
+  }
+  .click-to-call {
+    display: inline-block;
+    position: relative;
+    background: linear-gradient(180deg, #A8D8F0 0%, #7BC1E3 100%);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 36px 14px 36px;
+    border-radius: 999px;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: -.01em;
+    box-shadow: 0 4px 10px rgba(123,193,227,.4), inset 0 -3px 0 rgba(0,0,0,.06), inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .click-to-call:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(123,193,227,.5), inset 0 -3px 0 rgba(0,0,0,.06), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .click-to-call .cursor {
+    position: absolute;
+    bottom: -16px; right: 18px;
+    color: #fff;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.2));
+    animation: tap 1.6s ease-in-out infinite;
+  }
+  @keyframes tap {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+  }
+  .num-below {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .num-below a {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--brand-deep);
+    text-decoration: none;
+    display: block;
+    margin-top: 2px;
+    letter-spacing: -.01em;
+  }
+  .num-below .tty-mini { font-size: 11.5px; opacity: .8; }
+
+  @media (max-width: 540px) {
+    .call-card-top { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+    .call-card-icon { width: 90px; height: 70px; }
+    .call-card-info .perks { align-items: center; }
+    .call-card { padding: 22px 18px 28px; }
+    .click-to-call { font-size: 20px; padding: 12px 28px; }
+  }
+
+  .health-banner {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal); color: #fff;
+    padding: 4px 12px; border-radius: 999px;
+    font-weight: 800; font-size: 12px; text-transform: uppercase;
+    letter-spacing: .08em; margin-bottom: 14px;
+  }
+
+  .sorry-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(199,58,74,.08); display: grid; place-items: center;
+    color: var(--tomato); margin: 0 auto 18px;
+  }
+  .sorry-text { text-align: center; }
+  .sorry-text h2 {
+    font-family: 'DM Serif Display', serif; font-size: 28px;
+    margin: 0 0 10px; color: var(--ink); font-weight: 400;
+  }
+  .sorry-text p { color: var(--ink-soft); font-size: 15px; margin: 0 0 18px; }
+  .start-over {
+    background: transparent; border: 2px solid var(--ink-soft);
+    color: var(--ink); padding: 10px 20px; border-radius: 999px;
+    font-weight: 600; font-size: 14px;
+  }
+  .start-over:hover { background: var(--cream); }
+
+  /* ---------- Trust strip ---------- */
+  .trust-strip {
+    max-width: 1200px; margin: 64px auto 0;
+    padding: 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; gap: 32px;
+    justify-content: space-around; align-items: center;
+    color: var(--ink-soft); font-size: 13.5px; font-weight: 500;
+  }
+  .trust-strip .item { display: flex; align-items: center; gap: 10px; }
+  .trust-strip svg { color: var(--brand); flex-shrink: 0; }
+
+  /* ---------- Footer ---------- */
+  .footer { background: var(--cream); padding: 48px 24px 32px; margin-top: 32px; }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    color: var(--ink-soft); font-size: 12.5px; line-height: 1.65;
+  }
+  .footer-top {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--rule);
+  }
+  .footer-brand { display: flex; align-items: center; gap: 12px; }
+  .footer-brand .logo-mark { width: 36px; height: 36px; }
+  .footer-brand .name { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--ink); }
+  .footer-brand .non-gov { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+  .secure-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 8px 12px; font-size: 11.5px; font-weight: 700;
+    color: var(--brand-deep); text-transform: uppercase; letter-spacing: .06em;
+  }
+  .secure-badge svg { color: var(--teal); }
+  .footer p { margin: 0 0 14px; }
+  .footer a { color: var(--brand-deep); text-decoration: underline; }
+  .copyright { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 11.5px; }
+
+  .fade-in { animation: fadeIn .35s ease both; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding: 32px 18px 18px; }
+    .hero::before { display: none; }
+    .header-inner { padding: 12px 16px; }
+    .phone-text .small { font-size: 10px; }
+    .phone-text .num { font-size: 19px; }
+    .phone-text .tty, .phone-text .hrs { font-size: 10.5px; }
+  }
+  @media (max-width: 540px) {
+    .logo-text .name { font-size: 18px; }
+    .logo-text .sub { font-size: 9.5px; }
+    .logo-mark { width: 38px; height: 38px; }
+    .phone-block { gap: 10px; }
+    .phone-text .num { font-size: 16px; }
+    .phone-icon { width: 42px; height: 42px; }
+    .quiz { border-radius: 18px; min-height: 480px; }
+    .quiz-top { padding: 18px 18px 14px; }
+    .quiz-body { padding: 22px 18px; }
+    .radio-opt { padding: 14px 16px; font-size: 15px; }
+    .btn-continue { padding: 12px 24px; font-size: 14px; }
+  }
+
+  /* ---------- Chat assistant (LP2 chatbot) ---------- */
+  .chat {
+    position: relative; z-index: 1; background: #fff;
+    border-radius: 24px; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--rule); overflow: hidden;
+    height: 560px; display: flex; flex-direction: column;
+  }
+  .chat-head {
+    display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+    color: #fff;
+  }
+  .chat-ava {
+    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(255,255,255,.15); display: grid; place-items: center; color: #fff;
+  }
+  .chat-id { line-height: 1.2; }
+  .chat-name { font-family: 'DM Serif Display', serif; font-size: 17px; }
+  .chat-status { font-size: 11.5px; opacity: .88; display: flex; align-items: center; gap: 6px; margin-top: 1px; }
+  .chat-status .dot { width: 7px; height: 7px; border-radius: 50%; background: #35D07F; animation: livedot 2s infinite; }
+  @keyframes livedot { 0%{box-shadow:0 0 0 0 rgba(53,208,127,.5)} 70%{box-shadow:0 0 0 7px rgba(53,208,127,0)} 100%{box-shadow:0 0 0 0 rgba(53,208,127,0)} }
+
+  .chat-log {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: radial-gradient(circle at 100% 0, rgba(42,54,128,.04), transparent 40%), var(--paper);
+    scroll-behavior: smooth;
+  }
+  .msg {
+    max-width: 84%; padding: 11px 15px; font-size: 15px; line-height: 1.5;
+    border-radius: 16px; animation: pop .28s ease both;
+  }
+  .msg.bot {
+    align-self: flex-start; background: #fff; color: var(--ink);
+    border: 1px solid var(--rule); border-bottom-left-radius: 5px; box-shadow: var(--shadow-sm);
+  }
+  .msg.user {
+    align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 5px;
+  }
+  .msg.full { max-width: 100%; align-self: stretch; background: none; border: none; box-shadow: none; padding: 2px 0 0; }
+  @keyframes pop { from{opacity:0; transform: translateY(8px) scale(.98);} to{opacity:1; transform:none;} }
+
+  .typing { display: inline-flex; gap: 4px; padding: 2px 0; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft); opacity: .5; animation: blink 1.2s infinite; }
+  .typing i:nth-child(2){ animation-delay: .2s; }
+  .typing i:nth-child(3){ animation-delay: .4s; }
+  @keyframes blink { 0%,60%,100%{opacity:.25; transform: translateY(0);} 30%{opacity:.9; transform: translateY(-3px);} }
+
+  .chat-input {
+    border-top: 1px solid var(--rule); padding: 14px 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; background: #fff;
+    max-height: 200px; overflow-y: auto;
+  }
+  .chip {
+    border: 2px solid var(--brand-soft); background: #fff; color: var(--brand-deep);
+    border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600;
+    transition: all .15s ease; line-height: 1.2;
+  }
+  .chip:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-1px); }
+  .chip:active { transform: translateY(0); }
+  .chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  @media (max-width: 540px) {
+    .chat { height: 520px; border-radius: 18px; }
+    .chat-log { padding: 16px; }
+    .msg { font-size: 14.5px; }
+    .chip { font-size: 13.5px; padding: 8px 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .msg, .chip { animation: none !important; }
+    .chat-log { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="util-bar">
+    🩺 <strong>Free consultation</strong> · No obligation to enroll · Licensed insurance agents available Mon–Fri 9a–6p EST
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:relative; z-index:1;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="name">PolicySavings</span>
+          <span class="sub">Online · Health Plan Helpline</span>
+        </div>
+      </a>
+
+      <div class="phone-block">
+        <div class="phone-text">
+          <span class="small">Speak to a Licensed Insurance Agent</span>
+          <a href="tel:18557420163" class="num">1-855-742-0163</a>
+          <div class="hrs">Mon–Fri · 9am–6pm EST</div>
+          <div class="tty">TTY Users: 711</div>
+        </div>
+        <a href="tel:18557420163" class="phone-icon" aria-label="Call 1-855-742-0163">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <section class="hero-copy">
+      <div class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        Free Consultation · No Obligation
+      </div>
+
+      <h1 class="headline">
+        Explore your <em>Medicare Advantage</em> plan options — in a quick chat.
+      </h1>
+
+      <!-- SEASONAL COPY - AEP live. In January swap this block for the Non-AEP version below
+           and set IS_AEP = false in the script. -->
+      <p class="subhead">
+        <strong>The Medicare Advantage and Prescription Drug Plan Enrollment Period is Open.</strong> It's time to review your plan options for 2027. 
+        <br style="margin-bottom: 10px;">
+        A <strong>licensed insurance agent</strong> can walk you through the Medicare Advantage plan options available in your area and check your enrollment eligibility.
+      </p>
+      <!-- Non-AEP version (restore in January):
+      <p class="subhead">
+        Have Medicare Parts A &amp; B and recently lost coverage, moved, or are you new to Medicare? A <strong>licensed insurance agent</strong> can walk you through the Medicare Advantage plan options available in your area and check your enrollment eligibility.
+      </p>
+      -->
+
+      <ul class="benefits">
+        <li>
+          <span class="check" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <span>Speak with a <strong>licensed insurance agent</strong> about available Medicare Advantage plans</span>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <span><strong>Check your enrollment eligibility</strong> for Medicare Advantage plan options</span>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <span><strong>No cost, no pressure</strong> — and no obligation to enroll</span>
+        </li>
+      </ul>
+
+      <p class="micro-disclaimer">
+        *Plan availability varies by state and personal eligibility. Speaking with a licensed insurance agent is required to confirm eligibility and review options. We do not offer every plan available in your area.
+      </p>
+    </section>
+
+    <aside class="chat" aria-label="Medicare plan assistant">
+      <div class="chat-head">
+        <div class="chat-ava" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="chat-id">
+          <div class="chat-name">PolicySavings Assistant</div>
+          <div class="chat-status"><span class="dot" aria-hidden="true"></span> Online · a licensed agent is one tap away</div>
+        </div>
+      </div>
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+      <div class="chat-input" id="chatInput"></div>
+    </aside>
+  </main>
+
+  <div class="trust-strip">
+    <div class="item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Licensed insurance agents in all 50 states
+    </div>
+    <div class="item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      No obligation to enroll
+    </div>
+    <div class="item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Your information stays secure
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:relative; z-index:1;">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12h6M12 9v6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="name">PolicySavings Online</div>
+            <div class="non-gov" style="color: var(--ink-soft);">Non-government entity</div>
+          </div>
+        </div>
+        <div class="secure-badge" title="SSL Secured">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          256-bit SSL Secured
+        </div>
+      </div>
+
+      <p>
+        Participating sales agencies represent Medicare Advantage HMO, PPO and PFFS organizations and stand-alone PDP prescription drug plans that are contracted with Medicare. Enrollment depends on the plan's contract renewal.
+      </p>
+      <p>
+        Enrollment in the described plan type may be limited to certain times of the year unless you qualify for a Special Enrollment Period or you are in your Medicare Initial Enrollment Period.
+      </p>
+      <p>
+      We do not offer every plan available in your area. Currently we represent [insert number of organizations] organizations which offer [insert number of plans] products in your area. 
+      <br> Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options.
+1-800-MEDICARE (TTY users should call 1-877-486-2048), available 24 hours a day/7 days a week. 
+      </p>
+      <p>
+        InsurCo LLC is not affiliated with the US Government. Not affiliated with or endorsed by any government agency. Callers will be directed to a licensed insurance agent. This is an advertisement.
+      </p>
+      <p>
+        By using this site, you acknowledge that you have read and agree to the <a href="https://benefithelplinetoday.com/terms.html">Terms of Service</a> and <a href="https://benefithelplinetoday.com/privacy.html">Privacy Policy</a>.
+      </p>
+
+      <div class="copyright">
+        <!-- Note to developer: update copyright year to 2027 on 1/1/2027 -->
+        Copyright © 2026 PolicySavings Online · All rights reserved.
+        <br>
+        Last updated: 07.10.2026 at 12:01 AM CT | MULTIPLAN_IC.LP3.2027_C
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const log = document.getElementById('chatLog');
+  const bar = document.getElementById('chatInput');
+  const PHONE = '18557420163';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // SEASONAL FLAG - AEP live. Set to false in January to restore the
+  // situation question (1.2) and the age question (1.3), and swap the
+  // subhead block in the markup above.
+  const IS_AEP = true;
+
+  const state = { partsAB: null, situation: null, age: null };
+
+  function scrollDown(){ log.scrollTop = log.scrollHeight; }
+
+  function bot(html){
+    const d = document.createElement('div');
+    d.className = 'msg bot';
+    d.innerHTML = html;
+    log.appendChild(d); scrollDown(); return d;
+  }
+  function user(text){
+    const d = document.createElement('div');
+    d.className = 'msg user';
+    d.textContent = text;
+    log.appendChild(d); scrollDown();
+  }
+  function full(html){
+    const d = document.createElement('div');
+    d.className = 'msg full';
+    d.innerHTML = html;
+    log.appendChild(d); scrollDown();
+  }
+  function chips(items){
+    bar.innerHTML = '';
+    items.forEach(function(it){
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.type = 'button';
+      b.textContent = it.label;
+      b.addEventListener('click', function(){
+        user(it.label);
+        bar.innerHTML = '';
+        it.on();
+      });
+      bar.appendChild(b);
+    });
+  }
+  // bot "types" then speaks
+  function say(html, then){
+    const t = bot('<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>');
+    setTimeout(function(){
+      t.remove();
+      bot(html);
+      if (then) then();
+    }, reduce ? 0 : 750);
+  }
+
+  // ---------- Reusable call card (same as LP1 / reference design) ----------
+  function buildCallCard(headlineText){
+    return `
+      <div class="call-card-frame">
+        <div class="call-card">
+          <div class="call-card-top">
+            <div class="call-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1E2A5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <g>
+                  <path d="M22 28 C 18 32, 18 40, 24 48 L 32 56 C 40 64, 56 64, 64 56 L 70 50 C 73 47, 73 43, 70 40 L 56 26 C 53 23, 49 23, 46 26 L 42 30 L 22 10 L 26 6 C 29 3, 29 -1, 26 -4 L 12 -18" transform="translate(2,28)"/>
+                  <path d="M56 90 Q 50 105, 65 110 Q 80 113, 78 100"/>
+                </g>
+                <g>
+                  <path d="M92 14 L 188 14 Q 196 14, 196 22 L 196 70 Q 196 78, 188 78 L 148 78 L 130 96 L 134 78 L 100 78 Q 92 78, 92 70 Z"/>
+                  <text x="144" y="55" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="#1E2A5E" stroke="none" letter-spacing="1">CALL US</text>
+                </g>
+              </svg>
+            </div>
+            <div class="call-card-info">
+              <div class="title">Licensed Insurance Agents Available</div>
+              <div class="hours">Mon – Fri (9am – 6pm EST)</div>
+              <ul class="perks">
+                <li><span class="dot"></span> Free Consultation</li>
+                <li><span class="dot"></span> No Obligation to Enroll</li>
+              </ul>
+            </div>
+          </div>
+          <div class="call-card-headline">${headlineText}</div>
+          <a href="tel:${PHONE}" class="click-to-call">
+            click to call
+            <span class="cursor" aria-hidden="true">
+              <svg width="22" height="26" viewBox="0 0 22 26" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 1 L3 17 L7 13 L9.5 19 L12 18 L9.5 12 L15 12 Z" stroke="#1E2A5E" stroke-width="1.2" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+          <div class="num-below">
+            Or dial directly:
+            <a href="tel:${PHONE}">1-855-742-0163</a>
+            <div class="tty-mini">TTY Users: 711</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // ---------- Conversation flow ----------
+  function start(){
+    log.innerHTML = ''; bar.innerHTML = '';
+    bot("Hi! 👋 I can help you explore the <strong> Medicare Advantage</strong> plan options that may be available in your area.");
+    say("Ready to see what you may qualify for?", function(){
+      chips([{ label: "Yes, let's get started", on: askPartsAB }]);
+    });
+  }
+
+  function askPartsAB(){
+    say("Great. First — are you enrolled in <strong>Medicare Part A &amp; Part B</strong>?", function(){
+      chips([
+        { label: 'Yes', on: function(){ state.partsAB = 'yes'; afterPartsAB(); } },
+        { label: 'No', on: function(){ state.partsAB = 'no'; needsAB(); } },
+        { label: "I'm not sure", on: function(){ state.partsAB = 'not-sure'; afterPartsAB(); } }
+      ]);
+    });
+  }
+
+  // AEP: go straight to the result. Non-AEP: 1.2 (situation) then 1.3 (age).
+  function afterPartsAB(){
+    if (IS_AEP) { result(); } else { askSituation(); }
+  }
+
+  // 1.2 - Retained for January (non-AEP) - reactivated by IS_AEP = false.
+  function askSituation(){
+    say("Thanks! Which of these best describes your situation?", function(){
+      chips([
+        { label: 'New to Medicare or turning 65 soon', on: function(){ pick('new'); } },
+        { label: 'Recently lost my health coverage',   on: function(){ pick('lost'); } },
+        { label: 'Recently moved to a new area',       on: function(){ pick('moved'); } },
+        { label: 'Just reviewing my plan options',     on: function(){ pick('reviewing'); } }
+      ]);
+    });
+    function pick(v){ state.situation = v; askAge(); }
+  }
+
+  // 1.3 - Retained for January (non-AEP) - reactivated by IS_AEP = false.
+  function askAge(){
+    say("Great. How old are you?", function(){
+      chips([
+        { label: 'Under 65 Years',       on: function(){ pickAge('under-65'); } },
+        { label: '65-70 Years',          on: function(){ pickAge('65-70'); } },
+        { label: '70-75 Years',          on: function(){ pickAge('70-75'); } },
+        { label: 'Over 75',              on: function(){ pickAge('over-75'); } },
+        { label: 'Prefer not to answer', on: function(){ pickAge('declined'); } }
+      ]);
+    });
+    function pickAge(v){ state.age = v; result(); }
+  }
+
+  function result(){
+    say("Based on that, a licensed insurance agent can review the Medicare Advantage plan options available in your area and check your enrollment eligibility. There's no cost and no obligation to enroll. 👇", function(){
+      full(buildCallCard('Medicare Advantage Plans Possibly Ready For You'));
+      chips([{ label: '↺ Start over', on: start }]);
+    });
+  }
+
+  function needsAB(){
+    say("No problem — Medicare Advantage plans generally require that you have <strong>Medicare Part A and Part B</strong>. A licensed insurance agent can explain how enrollment works and what options may be available to you, at no cost and no obligation. 👇", function(){
+      full(buildCallCard('Speak With a Licensed Insurance Agent'));
+      chips([{ label: '↺ Start over', on: start }]);
+    });
+  }
+
+  start();
+</script>
+
+</body>
+</html>
